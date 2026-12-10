@@ -1,26 +1,27 @@
-# Deploy stack for lms.e-biz.com.vn (Moodle 3.5.7, VPS 192.168.50.111).
+# Deploy stack for lms2.e-biz.com.vn (Moodle 4.5.7, VPS 192.168.50.111).
 # TLS terminates at HAProxy upstream; host nginx (installed by CI) proxies :80 to this stack.
+name: moodle45
 
 services:
   moodle:
     ports:
-      - "8035:80"
+      - "8036:80"
     build:
       context: .
       dockerfile: ./Dockerfile
     volumes:
-      - /var/moodle/moodledata35:/var/www/moodledata
-      # NOTE: location of moodle repo on the runner machine
+      - /var/moodle/moodledata45:/var/www/moodledata
+      # NOTE: location of the moodle repo on the runner machine
       - $MOODLE_DOCKER_WWWROOT:/var/www/html
     networks:
-      - devbox
+      - devbox45
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
 networks:
-  devbox:
+  devbox45:
     driver: bridge
     ipam:
       driver: default
       config:
-        - subnet: 172.31.0.0/16
+        - subnet: 172.32.0.0/16
