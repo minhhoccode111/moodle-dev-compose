@@ -17,6 +17,25 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
+  cron:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    container_name: moodle-dev-cron
+    restart: unless-stopped
+    user: "www-data"
+    volumes:
+      - /var/moodle/moodledata35:/var/www/moodledata
+      - $MOODLE_DOCKER_WWWROOT:/var/www/html
+    networks:
+      - devbox
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - sh
+      - -c
+      - while true; do php /var/www/html/admin/cli/cron.php; sleep 60; done
+
 networks:
   devbox:
     driver: bridge
